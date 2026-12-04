@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, AudioLines, BookOpen, Braces, CircuitBoard, Eye, Hand, LayoutGrid, MousePointer2, Pause, Play, Square, Workflow, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowUpRight, AudioLines, BookOpen, Braces, CircuitBoard, Eye, Github, Hand, LayoutGrid, Mail, MousePointer2, Pause, Play, Square, Workflow, type LucideIcon } from "lucide-react";
 import ArchitecturalDecisions from "../ArchitecturalDecisions";
 import ConstraintStory from "./components/ConstraintStory";
 
@@ -43,10 +43,10 @@ function SystemMap() {
     <div data-tour="system-map" className="relative rounded-2xl border border-white/[0.09] bg-zinc-950/80 p-4 shadow-2xl shadow-indigo-950/20 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-zinc-600">Original system map</div>
+          <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">Original system map</div>
           <div className="mt-1 text-xs font-semibold text-zinc-200">A shared design loop</div>
         </div>
-        <span className="rounded-full border border-white/[0.08] px-2.5 py-1 font-mono text-[9px] text-zinc-500">01 — 03</span>
+        <span className="rounded-full border border-white/[0.1] px-2.5 py-1 font-mono text-[11px] text-zinc-300">01 — 03</span>
       </div>
       <div className="relative">
         <svg aria-hidden="true" viewBox="0 0 600 100" preserveAspectRatio="none" className="pointer-events-none absolute left-0 top-8 hidden h-12 w-full sm:block">
@@ -59,20 +59,20 @@ function SystemMap() {
             const selected = active.id === id;
             return (
               <button key={id} type="button" aria-pressed={selected} onMouseEnter={() => setActive(mapStages.find((stage) => stage.id === id) ?? mapStages[0])} onFocus={() => setActive(mapStages.find((stage) => stage.id === id) ?? mapStages[0])} onClick={() => setActive(mapStages.find((stage) => stage.id === id) ?? mapStages[0])} className={`group relative min-h-[150px] rounded-xl border p-3 text-left transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 sm:p-3.5 ${border} ${selected ? "bg-white/[0.06] shadow-[0_10px_30px_-18px_rgba(129,140,248,0.6)]" : "bg-zinc-900/70 hover:bg-white/[0.035]"}`}>
-                <div className="mb-3 flex items-center justify-between"><span className={`font-mono text-[8px] tracking-[0.12em] ${color}`}>{number}</span><Icon aria-hidden="true" className={`h-3.5 w-3.5 ${color}`} /></div>
+                <div className="mb-3 flex items-center justify-between"><span className={`font-mono text-[11px] tracking-[0.12em] ${color}`}>{number}</span><Icon aria-hidden="true" className={`h-3.5 w-3.5 ${color}`} /></div>
                 <div className="mb-2 flex h-11 items-center justify-center rounded-lg border border-white/[0.05] bg-black/20">
                   {shape === "events" && <div className="flex w-4/5 flex-col gap-1">{[["w-3/4", "bg-emerald-300/70"], ["w-1/2", "bg-emerald-300/30"], ["w-2/3", "bg-emerald-300/30"]].map(([width, color], index) => <div key={index} className={`h-1 rounded-full ${color} ${width}`} />)}</div>}
                   {shape === "model" && <svg aria-hidden="true" viewBox="0 0 100 36" className="h-9 w-4/5"><path d="M17 18 50 7 82 18 50 29Z M17 18 50 29 M50 7 50 29 M50 7 82 18" fill="none" stroke="rgba(125,211,252,.55)" strokeWidth="1" /><circle cx="17" cy="18" r="3" fill="#7dd3fc" /><circle cx="50" cy="7" r="3" fill="#a5b4fc" /><circle cx="50" cy="29" r="3" fill="#7dd3fc" /><circle cx="82" cy="18" r="3" fill="#a5b4fc" /></svg>}
                   {shape === "output" && <div className="flex items-end gap-1">{[14, 24, 18, 30, 20].map((height, index) => <div key={index} style={{ height }} className="w-1.5 rounded-t bg-indigo-300/70" />)}</div>}
                 </div>
                 <div className="text-xs font-semibold text-zinc-100">{title}</div>
-                <div className="mt-1 text-[10px] leading-relaxed text-zinc-500">{detail}</div>
+                <div className="mt-1 text-[11px] leading-relaxed text-zinc-400">{detail}</div>
               </button>
             );
           })}
         </div>
       </div>
-      <div aria-live="polite" className="mt-3 flex items-center gap-2 border-t border-white/[0.06] pt-3 text-[10px] text-zinc-400"><span className={`h-1.5 w-1.5 rounded-full ${active.id === "observe" ? "bg-emerald-300" : active.id === "represent" ? "bg-sky-300" : "bg-indigo-300"}`} />Focus: <span className="font-semibold text-zinc-200">{active.title}</span> <span className="text-zinc-600">— {active.detail}</span></div>
+      <div aria-live="polite" className="mt-3 flex items-center gap-2 border-t border-white/[0.06] pt-3 text-[11px] text-zinc-300"><span className={`h-1.5 w-1.5 rounded-full ${active.id === "observe" ? "bg-emerald-300" : active.id === "represent" ? "bg-sky-300" : "bg-indigo-300"}`} />Focus: <span className="font-semibold text-zinc-100">{active.title}</span> <span className="text-zinc-400">— {active.detail}</span></div>
     </div>
   );
 }
@@ -120,7 +120,7 @@ function AudioGuide() {
   return (
     <div data-tour="audio-guide" className="mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
       <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-300/15 bg-sky-300/[0.06] text-sky-200"><AudioLines aria-hidden="true" className="h-4 w-4" /></span>
-      <div className="mr-auto"><div className="text-xs font-semibold text-zinc-200">Listen to the project overview</div><div className="mt-0.5 text-[10px] text-zinc-500">Spoken by your browser when you press play</div></div>
+      <div className="mr-auto"><div className="text-xs font-semibold text-zinc-200">Listen to the project overview</div><div className="mt-0.5 text-[11px] text-zinc-400">Spoken by your browser when you press play</div></div>
       <div className="flex items-center gap-2">
         <button type="button" onClick={speaking ? pauseNarration : playNarration} disabled={!supported} aria-label={speaking ? "Pause narration" : paused ? "Resume narration" : "Play narration"} className="inline-flex items-center gap-2 rounded-lg border border-sky-300/20 bg-sky-300/[0.07] px-3 py-2 text-[11px] font-semibold text-sky-100 transition hover:bg-sky-300/[0.13] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">
           {speaking ? <Pause aria-hidden="true" className="h-3.5 w-3.5" /> : <Play aria-hidden="true" className="h-3.5 w-3.5" />}{speaking ? "Pause" : paused ? "Resume" : "Play audio"}
@@ -247,14 +247,14 @@ function ModeTour({ prominent = false, autoOpen = true }: { prominent?: boolean;
 
 function App() {
   useLayoutEffect(() => {
-    const targetId = window.location.hash.slice(1) || "how-i-build";
-    if (!window.location.hash) window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${targetId}`);
+    const targetId = window.location.hash.slice(1);
+    if (!targetId) return;
     const frame = window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ block: "start" }));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#09090b] text-zinc-100">
+    <div className="min-h-screen overflow-x-hidden bg-[#09090b] text-zinc-100">
       <a
         href="#main-content"
         className="sr-only z-50 rounded-md bg-white px-4 py-2 text-zinc-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -264,34 +264,43 @@ function App() {
 
       <header className="relative border-b border-white/[0.07]">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_48%_-25%,rgba(99,102,241,0.16),transparent_58%)]" />
-        <nav aria-label="Main navigation" className="relative mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-          <a href="#top" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-mono text-[10px] text-indigo-200">MP</span>
-            My Projects
+        <nav aria-label="Main navigation" className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
+          <a href="#top" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-mono text-[11px] text-indigo-200">JJ</span>
+            Jerry Ji · Systems
           </a>
-          <div className="flex items-center gap-2.5 text-[10px] text-zinc-500 sm:gap-5 sm:text-xs">
-            <a className="transition hover:text-zinc-200" href="#projects">Projects</a>
-            <a className="transition hover:text-zinc-200" href="#how-i-build">How I build</a>
-            <a className="inline-flex items-center gap-1.5 transition hover:text-zinc-200" href="#approach">Approach <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" /></a>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-300 sm:gap-5">
+            <a className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300" href="#projects">Projects</a>
+            <a className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300" href="#how-i-build">How I build</a>
+            <a className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300" href="#approach">Approach</a>
+            <a className="inline-flex items-center gap-1 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300" href="https://github.com/ruiyangji" target="_blank" rel="noreferrer">
+              <Github aria-hidden="true" className="h-3.5 w-3.5" />GitHub
+            </a>
+            <a className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-zinc-100 transition hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300" href="mailto:rj378@cornell.edu">
+              <Mail aria-hidden="true" className="h-3.5 w-3.5" />Contact
+            </a>
           </div>
         </nav>
 
         <div id="top" className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.72fr] lg:items-center lg:gap-16 lg:pb-24">
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-300/15 bg-indigo-300/[0.05] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-indigo-200">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-indigo-300/[0.06] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-200">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,0.7)]" />
-              My projects · interactive systems
+              Jerry Ji · Interactive systems portfolio
             </div>
             <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
               The architecture is in the <span className="bg-gradient-to-r from-indigo-200 via-sky-200 to-emerald-200 bg-clip-text text-transparent">trade-offs.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Two systems, six consequential choices. Explore how browser workflows become deterministic code—and how a learned scheduler handles changing clusters without losing its constraints.
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+              I turn constraints into dependable behavior. Explore how browser demonstrations compile into deterministic Playwright code—and how a learned cluster scheduler enforces hardware limits without retraining.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ModeTour prominent autoOpen={false} />
-              <a href="#projects" className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">
+              <a href="#projects" className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">
                 Explore projects <ArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+              <a href="#how-i-build" className="inline-flex items-center gap-2 rounded-lg border border-emerald-300/25 bg-emerald-300/[0.07] px-4 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+                How I build (decision story) <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
@@ -311,22 +320,27 @@ function App() {
         <section id="approach" aria-labelledby="approach-heading" className="border-t border-white/[0.07] bg-[#0c0c0f] px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.65fr_1fr] lg:gap-20">
             <div>
-              <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">How to read this work</p>
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-indigo-300">How to read this work</p>
               <h2 id="approach-heading" className="max-w-md text-2xl font-semibold tracking-tight text-white sm:text-3xl">Decisions are easier to evaluate in context.</h2>
             </div>
-            <div className="space-y-5 text-sm leading-relaxed text-zinc-400">
+            <div className="space-y-5 text-sm leading-relaxed text-zinc-300">
               <p>Each project view pairs a chosen design with the baseline it replaces. Expand the rationale to see where the baseline fails and what the trade-off costs. The controls let you inspect a pipeline stage or change the scheduler’s input set.</p>
               <p>The previews explain the architecture; they do not execute a browser workflow or run a trained policy. Numeric outcomes are labeled with their evidence context, so design guarantees and reported results are not presented as the same kind of evidence.</p>
-              <div className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 text-xs text-zinc-500"><Workflow aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300" /><span>This artifact is designed for technical interviewers and hiring teams: a quick scan surfaces system objectives and outcomes; the interactive sections support a deeper engineering conversation.</span></div>
+              <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-xs text-zinc-300"><Workflow aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300" /><span>This artifact is designed for technical interviewers and hiring teams: a quick scan surfaces system objectives and outcomes; the interactive sections and linked repositories support deeper verification.</span></div>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-white/[0.07] px-5 py-6 sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 text-[10px] text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
-          <span>My Projects <span className="text-zinc-700">/</span> Interactive systems</span>
-          <span>Built as an interactive portfolio artifact</span>
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
+          <span>Jerry Ji <span className="text-zinc-600">/</span> Interactive systems portfolio</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="https://github.com/ruiyangji/trace2code" target="_blank" rel="noreferrer" className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">Trace2Code repo</a>
+            <a href="https://github.com/ruiyangji/rl-cluster-scheduling" target="_blank" rel="noreferrer" className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">Scheduler repo</a>
+            <a href="https://github.com/ruiyangji/my-projects" target="_blank" rel="noreferrer" className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">Portfolio source</a>
+            <a href="mailto:rj378@cornell.edu" className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">rj378@cornell.edu</a>
+          </div>
         </div>
       </footer>
     </div>
